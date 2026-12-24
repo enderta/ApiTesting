@@ -1,0 +1,374 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R 5 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 7 0 R /F2 8 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 6243 >>
+stream
+1.000 1.000 1.000 rg
+0 0 612 792 re f
+0.063 0.141 0.227 rg
+0 692 612 100 re f
+1.000 1.000 1.000 rg
+BT /F2 23 Tf 1 0 0 1 36 748 Tm (API Testing Framework) Tj ET
+0.796 0.835 0.882 rg
+BT /F1 10 Tf 1 0 0 1 36 722 Tm (Structure and execution path for the Booking CRUD integration test) Tj ET
+0.796 0.835 0.882 rg
+BT /F1 8 Tf 1 0 0 1 550 716 Tm (1 / 2) Tj ET
+0.063 0.141 0.227 rg
+BT /F2 11 Tf 1 0 0 1 36 665 Tm (ARCHITECTURE: HOW A REQUEST REACHES THE API) Tj ET
+0.878 0.949 0.996 rg
+0.490 0.827 0.988 RG
+1 w 25 567 77 75 re B
+0.071 0.188 0.290 rg
+BT /F2 9.5 Tf 1 0 0 1 50.5 617 Tm (xUnit) Tj ET
+0.278 0.333 0.412 rg
+BT /F1 8 Tf 1 0 0 1 36.5 579 Tm (finds [Fact]) Tj ET
+0.392 0.455 0.545 RG
+1.5 w 102 604 m 117 604 l S
+0.392 0.455 0.545 rg
+117 604 m 111 608 l 111 600 l h f
+0.878 0.949 0.996 rg
+0.490 0.827 0.988 RG
+1 w 122 567 77 75 re B
+0.071 0.188 0.290 rg
+BT /F2 9.5 Tf 1 0 0 1 129.3 617 Tm (BookingTests) Tj ET
+0.278 0.333 0.412 rg
+BT /F1 8 Tf 1 0 0 1 138.0 589 Tm (scenario +) Tj ET
+0.278 0.333 0.412 rg
+BT /F1 8 Tf 1 0 0 1 144.75 579 Tm (asserts) Tj ET
+0.392 0.455 0.545 RG
+1.5 w 199 604 m 214 604 l S
+0.392 0.455 0.545 rg
+214 604 m 208 608 l 208 600 l h f
+0.933 0.949 1.000 rg
+0.647 0.706 0.988 RG
+1 w 219 567 77 75 re B
+0.071 0.188 0.290 rg
+BT /F2 9.5 Tf 1 0 0 1 241.9 623 Tm (Auth /) Tj ET
+0.071 0.188 0.290 rg
+BT /F2 9.5 Tf 1 0 0 1 239.3 610 Tm (Booking) Tj ET
+0.278 0.333 0.412 rg
+BT /F1 8 Tf 1 0 0 1 246.25 589 Tm (route) Tj ET
+0.278 0.333 0.412 rg
+BT /F1 8 Tf 1 0 0 1 241.75 579 Tm (clients) Tj ET
+0.392 0.455 0.545 RG
+1.5 w 296 604 m 311 604 l S
+0.392 0.455 0.545 rg
+311 604 m 305 608 l 305 600 l h f
+0.933 0.949 1.000 rg
+0.647 0.706 0.988 RG
+1 w 316 567 77 75 re B
+0.071 0.188 0.290 rg
+BT /F2 9.5 Tf 1 0 0 1 320.7 617 Tm (BaseApiClient) Tj ET
+0.278 0.333 0.412 rg
+BT /F1 8 Tf 1 0 0 1 341.0 589 Tm (shared) Tj ET
+0.278 0.333 0.412 rg
+BT /F1 8 Tf 1 0 0 1 332.0 579 Tm (operations) Tj ET
+0.392 0.455 0.545 RG
+1.5 w 393 604 m 408 604 l S
+0.392 0.455 0.545 rg
+408 604 m 402 608 l 402 600 l h f
+0.933 0.949 1.000 rg
+0.647 0.706 0.988 RG
+1 w 413 567 77 75 re B
+0.071 0.188 0.290 rg
+BT /F2 9.5 Tf 1 0 0 1 425.5 617 Tm (IApiClient) Tj ET
+0.278 0.333 0.412 rg
+BT /F1 8 Tf 1 0 0 1 424.5 579 Tm (API contract) Tj ET
+0.392 0.455 0.545 RG
+1.5 w 490 604 m 505 604 l S
+0.392 0.455 0.545 rg
+505 604 m 499 608 l 499 600 l h f
+0.933 0.949 1.000 rg
+0.647 0.706 0.988 RG
+1 w 510 567 77 75 re B
+0.071 0.188 0.290 rg
+BT /F2 9.5 Tf 1 0 0 1 525.1 617 Tm (ApiClient) Tj ET
+0.278 0.333 0.412 rg
+BT /F1 8 Tf 1 0 0 1 526.0 589 Tm (HttpClient) Tj ET
+0.278 0.333 0.412 rg
+BT /F1 8 Tf 1 0 0 1 528.25 579 Tm (transport) Tj ET
+0.925 0.992 0.961 rg
+0.525 0.937 0.675 RG
+1 w 229 487 154 57 re B
+0.071 0.188 0.290 rg
+BT /F2 9.5 Tf 1 0 0 1 269.6 519 Tm (Restful Booker) Tj ET
+0.278 0.333 0.412 rg
+BT /F1 8 Tf 1 0 0 1 261.0 509 Tm (HTTPS API: /auth and) Tj ET
+0.278 0.333 0.412 rg
+BT /F1 8 Tf 1 0 0 1 276.75 499 Tm (/booking/{id}) Tj ET
+0.059 0.463 0.431 RG
+1.5 w 354 567 m 327 546 l S
+0.059 0.463 0.431 rg
+327 546 m 321 550 l 321 542 l h f
+0.063 0.141 0.227 rg
+BT /F2 11 Tf 1 0 0 1 36 462 Tm (SETUP: FIXTURE AND DEPENDENCY INJECTION) Tj ET
+0.937 0.965 1.000 rg
+0.576 0.773 0.992 RG
+1 w 42 378 150 66 re B
+0.071 0.188 0.290 rg
+BT /F2 9.5 Tf 1 0 0 1 80.6 419 Tm (ApiTestFixture) Tj ET
+0.278 0.333 0.412 rg
+BT /F1 8 Tf 1 0 0 1 65.25 400 Tm (configures services and) Tj ET
+0.278 0.333 0.412 rg
+BT /F1 8 Tf 1 0 0 1 90.0 390 Tm (API base URL) Tj ET
+0.392 0.455 0.545 RG
+1.5 w 194 411 m 226 411 l S
+0.392 0.455 0.545 rg
+226 411 m 220 415 l 220 407 l h f
+0.937 0.965 1.000 rg
+0.576 0.773 0.992 RG
+1 w 228 378 150 66 re B
+0.071 0.188 0.290 rg
+BT /F2 9.5 Tf 1 0 0 1 264.0 419 Tm (ServiceProvider) Tj ET
+0.278 0.333 0.412 rg
+BT /F1 8 Tf 1 0 0 1 260.25 400 Tm (resolves registered) Tj ET
+0.278 0.333 0.412 rg
+BT /F1 8 Tf 1 0 0 1 287.25 390 Tm (clients) Tj ET
+0.392 0.455 0.545 RG
+1.5 w 380 411 m 412 411 l S
+0.392 0.455 0.545 rg
+412 411 m 406 415 l 406 407 l h f
+0.925 0.992 0.961 rg
+0.525 0.937 0.675 RG
+1 w 414 378 156 66 re B
+0.071 0.188 0.290 rg
+BT /F2 9.5 Tf 1 0 0 1 466.0 419 Tm (HttpClient) Tj ET
+0.278 0.333 0.412 rg
+BT /F1 8 Tf 1 0 0 1 435.75 400 Tm (JSON Accept header + base) Tj ET
+0.278 0.333 0.412 rg
+BT /F1 8 Tf 1 0 0 1 476.25 390 Tm (address) Tj ET
+0.063 0.141 0.227 rg
+BT /F2 11 Tf 1 0 0 1 36 343 Tm (PROJECT RESPONSIBILITIES) Tj ET
+0.973 0.980 0.988 rg
+0.796 0.835 0.882 RG
+1 w 36 236 266 88 re B
+0.071 0.188 0.290 rg
+BT /F2 10 Tf 1 0 0 1 48 304 Tm (Tests) Tj ET
+0.145 0.388 0.922 rg
+BT /F2 8 Tf 1 0 0 1 48 287 Tm (BookingTests.cs) Tj ET
+0.278 0.333 0.412 rg
+BT /F1 8 Tf 1 0 0 1 48 270 Tm (Owns test setup, CRUD steps, response) Tj ET
+0.278 0.333 0.412 rg
+BT /F1 8 Tf 1 0 0 1 48 259 Tm (checks, and assertions.) Tj ET
+0.973 0.980 0.988 rg
+0.796 0.835 0.882 RG
+1 w 310 236 266 88 re B
+0.071 0.188 0.290 rg
+BT /F2 10 Tf 1 0 0 1 322 304 Tm (Clients) Tj ET
+0.145 0.388 0.922 rg
+BT /F2 8 Tf 1 0 0 1 322 287 Tm (Clients/) Tj ET
+0.278 0.333 0.412 rg
+BT /F1 8 Tf 1 0 0 1 322 270 Tm (AuthClient and BookingClient express API) Tj ET
+0.278 0.333 0.412 rg
+BT /F1 8 Tf 1 0 0 1 322 259 Tm (operations; ApiClient sends HTTP.) Tj ET
+0.973 0.980 0.988 rg
+0.796 0.835 0.882 RG
+1 w 36 134 266 88 re B
+0.071 0.188 0.290 rg
+BT /F2 10 Tf 1 0 0 1 48 202 Tm (Models) Tj ET
+0.145 0.388 0.922 rg
+BT /F2 8 Tf 1 0 0 1 48 185 Tm (Models/) Tj ET
+0.278 0.333 0.412 rg
+BT /F1 8 Tf 1 0 0 1 48 168 Tm (Request and response classes shape JSON) Tj ET
+0.278 0.333 0.412 rg
+BT /F1 8 Tf 1 0 0 1 48 157 Tm (data sent to and received from the API.) Tj ET
+0.973 0.980 0.988 rg
+0.796 0.835 0.882 RG
+1 w 310 134 266 88 re B
+0.071 0.188 0.290 rg
+BT /F2 10 Tf 1 0 0 1 322 202 Tm (Configuration and helpers) Tj ET
+0.145 0.388 0.922 rg
+BT /F2 8 Tf 1 0 0 1 322 185 Tm (Configuration/ and Helpers/) Tj ET
+0.278 0.333 0.412 rg
+BT /F1 8 Tf 1 0 0 1 322 168 Tm (Supporting settings/helpers; the current) Tj ET
+0.278 0.333 0.412 rg
+BT /F1 8 Tf 1 0 0 1 322 157 Tm (CRUD test uses the fixture URL directly.) Tj ET
+0.604 0.204 0.071 rg
+BT /F2 8 Tf 1 0 0 1 36 103 Tm (Lifetime note: IApiClient is registered singleton, so its HttpClient and cookie header are shared across test scopes.) Tj ET
+0.604 0.204 0.071 rg
+BT /F1 8 Tf 1 0 0 1 36 85 Tm (For parallel or isolated tests, consider a scoped API client registration.) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 7 0 R /F2 8 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 5118 >>
+stream
+1.000 1.000 1.000 rg
+0 0 612 792 re f
+0.063 0.141 0.227 rg
+0 692 612 100 re f
+1.000 1.000 1.000 rg
+BT /F2 23 Tf 1 0 0 1 36 748 Tm (One CRUD Test: Start to Finish) Tj ET
+0.796 0.835 0.882 rg
+BT /F1 10 Tf 1 0 0 1 36 722 Tm (What xUnit runs, which HTTP calls happen, and what the test verifies) Tj ET
+0.796 0.835 0.882 rg
+BT /F1 8 Tf 1 0 0 1 550 716 Tm (2 / 2) Tj ET
+0.063 0.141 0.227 rg
+BT /F2 11 Tf 1 0 0 1 36 665 Tm (RUNTIME FLOW) Tj ET
+0.145 0.388 0.922 rg
+36 615 34 34 re f
+1.000 1.000 1.000 rg
+BT /F2 11 Tf 1 0 0 1 46 627 Tm (01) Tj ET
+0.973 0.980 0.988 rg
+0.843 0.878 0.918 RG
+1 w 82 606 494 43 re B
+0.071 0.188 0.290 rg
+BT /F2 9.5 Tf 1 0 0 1 96 632 Tm (Test discovery) Tj ET
+0.278 0.333 0.412 rg
+BT /F1 7.7 Tf 1 0 0 1 96 618 Tm (dotnet test starts xUnit; xUnit finds Complete_CRUD_With_Authentication marked [Fact].) Tj ET
+0.580 0.639 0.722 RG
+1.4 w 53 615 m 53 595 l S
+0.145 0.388 0.922 rg
+36 560 34 34 re f
+1.000 1.000 1.000 rg
+BT /F2 11 Tf 1 0 0 1 46 572 Tm (02) Tj ET
+0.973 0.980 0.988 rg
+0.843 0.878 0.918 RG
+1 w 82 551 494 43 re B
+0.071 0.188 0.290 rg
+BT /F2 9.5 Tf 1 0 0 1 96 577 Tm (Fixture and clients) Tj ET
+0.278 0.333 0.412 rg
+BT /F1 7.7 Tf 1 0 0 1 96 563 Tm (ApiTestFixture configures HttpClient, then the test constructor resolves AuthClient,) Tj ET
+0.278 0.333 0.412 rg
+BT /F1 7.7 Tf 1 0 0 1 96 553 Tm (BookingClient, and IApiClient.) Tj ET
+0.580 0.639 0.722 RG
+1.4 w 53 560 m 53 540 l S
+0.145 0.388 0.922 rg
+36 505 34 34 re f
+1.000 1.000 1.000 rg
+BT /F2 11 Tf 1 0 0 1 46 517 Tm (03) Tj ET
+0.973 0.980 0.988 rg
+0.843 0.878 0.918 RG
+1 w 82 496 494 43 re B
+0.071 0.188 0.290 rg
+BT /F2 9.5 Tf 1 0 0 1 96 522 Tm (Authenticate) Tj ET
+0.278 0.333 0.412 rg
+BT /F1 7.7 Tf 1 0 0 1 96 508 Tm (AuthClient sends POST /auth with LoginRequest; LoginResponse supplies the token.) Tj ET
+0.580 0.639 0.722 RG
+1.4 w 53 505 m 53 485 l S
+0.145 0.388 0.922 rg
+36 450 34 34 re f
+1.000 1.000 1.000 rg
+BT /F2 11 Tf 1 0 0 1 46 462 Tm (04) Tj ET
+0.973 0.980 0.988 rg
+0.843 0.878 0.918 RG
+1 w 82 441 494 43 re B
+0.071 0.188 0.290 rg
+BT /F2 9.5 Tf 1 0 0 1 96 467 Tm (Apply token) Tj ET
+0.278 0.333 0.412 rg
+BT /F1 7.7 Tf 1 0 0 1 96 453 Tm (The test sets Cookie: token=... on the shared API client; subsequent booking calls use it.) Tj ET
+0.580 0.639 0.722 RG
+1.4 w 53 450 m 53 430 l S
+0.059 0.463 0.431 rg
+36 395 34 34 re f
+1.000 1.000 1.000 rg
+BT /F2 11 Tf 1 0 0 1 46 407 Tm (05) Tj ET
+0.973 0.980 0.988 rg
+0.843 0.878 0.918 RG
+1 w 82 386 494 43 re B
+0.071 0.188 0.290 rg
+BT /F2 9.5 Tf 1 0 0 1 96 412 Tm (CREATE) Tj ET
+0.278 0.333 0.412 rg
+BT /F1 7.7 Tf 1 0 0 1 96 398 Tm (POST /booking sends BookingRequest JSON. The test reads BookingResponse and saves) Tj ET
+0.278 0.333 0.412 rg
+BT /F1 7.7 Tf 1 0 0 1 96 388 Tm (BookingId.) Tj ET
+0.580 0.639 0.722 RG
+1.4 w 53 395 m 53 375 l S
+0.059 0.463 0.431 rg
+36 340 34 34 re f
+1.000 1.000 1.000 rg
+BT /F2 11 Tf 1 0 0 1 46 352 Tm (06) Tj ET
+0.973 0.980 0.988 rg
+0.843 0.878 0.918 RG
+1 w 82 331 494 43 re B
+0.071 0.188 0.290 rg
+BT /F2 9.5 Tf 1 0 0 1 96 357 Tm (READ) Tj ET
+0.278 0.333 0.412 rg
+BT /F1 7.7 Tf 1 0 0 1 96 343 Tm (GET /booking/{id} returns BookingDetails; the test checks HTTP 200 and saved fields.) Tj ET
+0.580 0.639 0.722 RG
+1.4 w 53 340 m 53 320 l S
+0.059 0.463 0.431 rg
+36 285 34 34 re f
+1.000 1.000 1.000 rg
+BT /F2 11 Tf 1 0 0 1 46 297 Tm (07) Tj ET
+0.973 0.980 0.988 rg
+0.843 0.878 0.918 RG
+1 w 82 276 494 43 re B
+0.071 0.188 0.290 rg
+BT /F2 9.5 Tf 1 0 0 1 96 302 Tm (UPDATE) Tj ET
+0.278 0.333 0.412 rg
+BT /F1 7.7 Tf 1 0 0 1 96 288 Tm (PUT /booking/{id} sends the modified booking; the test checks HTTP 200.) Tj ET
+0.580 0.639 0.722 RG
+1.4 w 53 285 m 53 265 l S
+0.145 0.388 0.922 rg
+36 230 34 34 re f
+1.000 1.000 1.000 rg
+BT /F2 11 Tf 1 0 0 1 46 242 Tm (08) Tj ET
+0.973 0.980 0.988 rg
+0.843 0.878 0.918 RG
+1 w 82 221 494 43 re B
+0.071 0.188 0.290 rg
+BT /F2 9.5 Tf 1 0 0 1 96 247 Tm (Verify update) Tj ET
+0.278 0.333 0.412 rg
+BT /F1 7.7 Tf 1 0 0 1 96 233 Tm (A second GET confirms Firstname is David and Totalprice is 700.) Tj ET
+0.580 0.639 0.722 RG
+1.4 w 53 230 m 53 210 l S
+0.059 0.463 0.431 rg
+36 175 34 34 re f
+1.000 1.000 1.000 rg
+BT /F2 11 Tf 1 0 0 1 46 187 Tm (09) Tj ET
+0.973 0.980 0.988 rg
+0.843 0.878 0.918 RG
+1 w 82 166 494 43 re B
+0.071 0.188 0.290 rg
+BT /F2 9.5 Tf 1 0 0 1 96 192 Tm (DELETE + verify) Tj ET
+0.278 0.333 0.412 rg
+BT /F1 7.7 Tf 1 0 0 1 96 178 Tm (DELETE /booking/{id} expects 201 Created; final GET expects 404 Not Found. Dispose releases) Tj ET
+0.278 0.333 0.412 rg
+BT /F1 7.7 Tf 1 0 0 1 96 168 Tm (the test scope.) Tj ET
+1.000 0.969 0.929 rg
+0.992 0.729 0.455 RG
+1 w 36 41 540 100 re B
+0.604 0.204 0.071 rg
+BT /F2 9.5 Tf 1 0 0 1 50 120 Tm (BEFORE RUNNING: CURRENT SOURCE HAS AN INCOMPLETE LINE) Tj ET
+0.486 0.176 0.071 rg
+BT /F1 8 Tf 1 0 0 1 50 102 Tm (In BookingTests.cs, `var bookingInfo = await _bookingClient.GetBookingAsync\(\)` is missing the) Tj ET
+0.486 0.176 0.071 rg
+BT /F1 8 Tf 1 0 0 1 50 90 Tm (required booking ID and a semicolon. Remove it if unused, or pass bookingId.) Tj ET
+0.486 0.176 0.071 rg
+BT /F1 8 Tf 1 0 0 1 50 67 Tm (ReadFromJsonAsync can return null; guard the result before logging or asserting fields.) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+8 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000127 00000 n 
+0000000263 00000 n 
+0000006558 00000 n 
+0000006694 00000 n 
+0000011864 00000 n 
+0000011934 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R >>
+startxref
+12009
+%%EOF

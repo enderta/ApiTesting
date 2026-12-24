@@ -96,8 +96,7 @@ public class BookingTests : IClassFixture<ApiTestFixture>, IDisposable
 
         bookingDetails.Lastname.Should().Be("Smith");
 
-        var bookingInfo = await _bookingClient.GetBookingAsync()
-
+   
         // 7. UPDATE - PUT
         booking.Firstname = "David";
 
