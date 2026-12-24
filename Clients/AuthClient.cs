@@ -1,32 +1,49 @@
 
 using System.Net.Http.Json;
+using ApiTesting.Configuration;
 using ApiTesting.Models;
 
 namespace ApiTesting.Clients;
 
-public class AuthClient(IApiClient apiClient) : BaseApiClient(apiClient)
+public sealed class AuthClient : BaseApiClient
 {
+    private readonly ApiSettings _settings;
 
+    public AuthClient(IApiClient apiClient, ApiSettings settings)
+        : base(apiClient)
+    {
+        _settings = settings;
+    }
 
-    public async Task<string> LoginAsync()
+    public async Task<string> LoginAsync(
+        CancellationToken cancellationToken = default)
     {
         var loginRequest = new LoginRequest
         {
-            Username = "admin",
-            Password = "password123"
+            Username = _settings.Username,
+            Password = _settings.Password
         };
 
-        var response = await PostAsync(
+        using var response = await PostAsync(
             "/auth",
-            loginRequest
-        );
+            loginRequest,
+            cancellationToken);
 
         response.EnsureSuccessStatusCode();
 
         var loginResponse =
             await response.Content
-                .ReadFromJsonAsync<LoginResponse>();
+                .ReadFromJsonAsync<LoginResponse>(
+                    cancellationToken: cancellationToken)
+                ?? throw new InvalidOperationException(
+                    "The authentication endpoint returned an empty response.");
 
-        return loginResponse!.Token;
+        if (string.IsNullOrWhiteSpace(loginResponse.Token))
+        {
+            throw new InvalidOperationException(
+                "The authentication endpoint returned an empty token.");
+        }
+
+        return loginResponse.Token;
     }
 }

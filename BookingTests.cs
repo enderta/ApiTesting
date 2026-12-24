@@ -3,6 +3,7 @@ using System.Net;
 using System.Net.Http.Json;
 using ApiTesting.Clients;
 using ApiTesting.Fixtures;
+using ApiTesting.Helpers;
 using ApiTesting.Models;
 using AwesomeAssertions;
 using Microsoft.Extensions.DependencyInjection;
@@ -14,10 +15,8 @@ namespace ApiTesting;
 public class BookingTests : IClassFixture<ApiTestFixture>, IDisposable
 {
     private readonly IServiceScope _scope;
-    private readonly IApiClient _apiClient;
-    private readonly AuthClient _authClient;
     private readonly BookingClient _bookingClient;
-
+    private readonly TokenManager _tokenManager;
     private readonly ITestOutputHelper _helper;
 
     public BookingTests(ApiTestFixture fixture, ITestOutputHelper helper)
@@ -25,9 +24,8 @@ public class BookingTests : IClassFixture<ApiTestFixture>, IDisposable
         _scope = fixture.CreateScope();
 
         var services = _scope.ServiceProvider;
-        _apiClient = services.GetRequiredService<IApiClient>();
-        _authClient = services.GetRequiredService<AuthClient>();
         _bookingClient = services.GetRequiredService<BookingClient>();
+        _tokenManager = services.GetRequiredService<TokenManager>();
         _helper = helper;
     }
 
@@ -39,14 +37,9 @@ public class BookingTests : IClassFixture<ApiTestFixture>, IDisposable
     [Fact]
     public async Task Complete_CRUD_With_Authentication()
     {
-        // 3. Authenticate
-        string token = await _authClient.LoginAsync();
-
+        var token = await _tokenManager.GetTokenAsync();
         token.Should().NotBeNullOrEmpty();
 
-        _apiClient.SetAuthenticationToken(token);
-
-        // 4. Prepare booking data
         var booking = new BookingRequest
         {
             Firstname = "John",
@@ -63,76 +56,82 @@ public class BookingTests : IClassFixture<ApiTestFixture>, IDisposable
             Additionalneeds = "Breakfast"
         };
 
-        // 5. CREATE - POST
-        var createResponse =
-            await _bookingClient.CreateBookingAsync(booking);
+        var bookingId = 0;
+        var bookingDeleted = false;
 
-        createResponse.StatusCode.Should()
-            .Be(HttpStatusCode.OK);
+        try
+        {
+            using var createResponse =
+                await _bookingClient.CreateBookingAsync(booking);
+            createResponse.StatusCode.Should().Be(HttpStatusCode.OK);
 
-        var createdBooking =
-            await createResponse.Content
-                .ReadFromJsonAsync<BookingResponse>();
+            var createdBooking = await createResponse.Content
+                .ReadFromJsonAsync<BookingResponse>()
+                ?? throw new InvalidOperationException(
+                    "The create booking response did not contain a booking ID.");
 
-     
+            bookingId = createdBooking.BookingId;
+            bookingId.Should().BeGreaterThan(0);
 
-        int bookingId = createdBooking!.BookingId;
- 
-        bookingId.Should().BeGreaterThan(0);
+            using var getResponse =
+                await _bookingClient.GetBookingAsync(bookingId);
+            getResponse.StatusCode.Should().Be(HttpStatusCode.OK);
 
-        // 6. READ - GET
-        var getResponse =
-            await _bookingClient.GetBookingAsync(bookingId);
+            var bookingDetails = await getResponse.Content
+                .ReadFromJsonAsync<BookingDetails>()
+                ?? throw new InvalidOperationException(
+                    "The get booking response did not contain booking details.");
 
-        getResponse.StatusCode.Should()
-            .Be(HttpStatusCode.OK);
+            _helper.WriteLine(
+                $"Retrieved booking {bookingId} for {bookingDetails.Firstname}.");
+            bookingDetails.Firstname.Should().Be("John");
+            bookingDetails.Lastname.Should().Be("Smith");
 
-        var bookingDetails =
-            await getResponse.Content
-                .ReadFromJsonAsync<BookingDetails>();
-                  _helper.WriteLine(bookingDetails.Firstname);
+            booking.Firstname = "David";
+            booking.Totalprice = 700;
 
-        bookingDetails!.Firstname.Should().Be("John");
+            using var updateResponse =
+                await _bookingClient.UpdateBookingAsync(bookingId, booking);
+            updateResponse.StatusCode.Should().Be(HttpStatusCode.OK);
 
-        bookingDetails.Lastname.Should().Be("Smith");
+            using var verifyResponse =
+                await _bookingClient.GetBookingAsync(bookingId);
+            verifyResponse.StatusCode.Should().Be(HttpStatusCode.OK);
 
-   
-        // 7. UPDATE - PUT
-        booking.Firstname = "David";
+            var updatedDetails = await verifyResponse.Content
+                .ReadFromJsonAsync<BookingDetails>()
+                ?? throw new InvalidOperationException(
+                    "The updated booking response did not contain booking details.");
 
-        booking.Totalprice = 700;
+            updatedDetails.Firstname.Should().Be("David");
+            updatedDetails.Totalprice.Should().Be(700);
 
-        var updateResponse =
-            await _bookingClient.UpdateBookingAsync(
-                bookingId, booking);
+            using var deleteResponse =
+                await _bookingClient.DeleteBookingAsync(bookingId);
+            deleteResponse.StatusCode.Should()
+                .Be(HttpStatusCode.Created);
+            bookingDeleted = true;
 
-        updateResponse.StatusCode.Should()
-            .Be(HttpStatusCode.OK);
+            using var finalResponse =
+                await _bookingClient.GetBookingAsync(bookingId);
+            finalResponse.StatusCode.Should()
+                .Be(HttpStatusCode.NotFound);
+        }
+        finally
+        {
+            if (bookingId > 0 && !bookingDeleted)
+            {
+                using var cleanupResponse =
+                    await _bookingClient.DeleteBookingAsync(bookingId);
 
-        // 8. Verify updated booking
-        var verifyResponse =
-            await _bookingClient.GetBookingAsync(bookingId);
-
-        var updatedDetails =
-            await verifyResponse.Content
-                .ReadFromJsonAsync<BookingDetails>();
-
-        updatedDetails!.Firstname.Should().Be("David");
-
-        updatedDetails.Totalprice.Should().Be(700);
-
-        // 9. DELETE
-        var deleteResponse =
-            await _bookingClient.DeleteBookingAsync(bookingId);
-
-        deleteResponse.StatusCode.Should()
-            .Be(HttpStatusCode.Created);
-
-        // 10. Verify deletion
-        var finalResponse =
-            await _bookingClient.GetBookingAsync(bookingId);
-
-        finalResponse.StatusCode.Should()
-            .Be(HttpStatusCode.NotFound);
+                if (cleanupResponse.StatusCode != HttpStatusCode.Created &&
+                    cleanupResponse.StatusCode != HttpStatusCode.NotFound)
+                {
+                    throw new InvalidOperationException(
+                        $"Booking cleanup returned unexpected status code " +
+                        $"{(int)cleanupResponse.StatusCode} ({cleanupResponse.StatusCode}).");
+                }
+            }
+        }
     }
 }

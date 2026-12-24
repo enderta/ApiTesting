@@ -3,44 +3,49 @@ using ApiTesting.Models;
 
 namespace ApiTesting.Clients;
 
-public class BookingClient : BaseApiClient
+public sealed class BookingClient : BaseApiClient
 {
-
-    public BookingClient(IApiClient apiClient) : base(apiClient)
+    public BookingClient(IApiClient apiClient)
+        : base(apiClient)
     {
-       
     }
 
-    // CREATE
     public async Task<HttpResponseMessage> CreateBookingAsync(
-        BookingRequest booking)
+        BookingRequest booking,
+        CancellationToken cancellationToken = default)
     {
         return await PostAsync(
-            "/booking", booking);
+            "/booking",
+            booking,
+            cancellationToken);
     }
 
-    // READ
     public async Task<HttpResponseMessage> GetBookingAsync(
-        int bookingId)
+        int bookingId,
+        CancellationToken cancellationToken = default)
     {
         return await GetAsync(
-            $"/booking/{bookingId}");
+            $"/booking/{bookingId}",
+            cancellationToken);
     }
 
-    // UPDATE
     public async Task<HttpResponseMessage> UpdateBookingAsync(
         int bookingId,
-        BookingRequest booking)
+        BookingRequest booking,
+        CancellationToken cancellationToken = default)
     {
         return await PutAsync(
-            $"/booking/{bookingId}", booking);
+            $"/booking/{bookingId}",
+            booking,
+            cancellationToken);
     }
 
-    // DELETE
     public async Task<HttpResponseMessage> DeleteBookingAsync(
-        int bookingId)
+        int bookingId,
+        CancellationToken cancellationToken = default)
     {
         return await DeleteAsync(
-            $"/booking/{bookingId}");
+            $"/booking/{bookingId}",
+            cancellationToken);
     }
 }

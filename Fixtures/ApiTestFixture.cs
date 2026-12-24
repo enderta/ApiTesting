@@ -1,41 +1,58 @@
-using Microsoft.Extensions.DependencyInjection;
 using ApiTesting.Clients;
-using System.Net.Http.Headers;
+using ApiTesting.Configuration;
+using ApiTesting.Helpers;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace ApiTesting.Fixtures;
 
-public class ApiTestFixture
+public sealed class ApiTestFixture : IDisposable
 {
     private readonly ServiceProvider _serviceProvider;
 
     public ApiTestFixture()
     {
+        var configuration = new ConfigurationBuilder()
+            .SetBasePath(AppContext.BaseDirectory)
+            .AddJsonFile(
+                "appsettings.json",
+                optional: false,
+                reloadOnChange: false)
+            .AddEnvironmentVariables("APITESTING_")
+            .Build();
+
+        var apiSettings = ApiSettings.FromConfiguration(configuration);
         var services = new ServiceCollection();
 
         services.AddHttpClient<ApiClient>(client =>
         {
-            // Base URL for all API requests
-            client.BaseAddress = new Uri(
-                "https://restful-booker.herokuapp.com");
-
-            // Tell the API that we want JSON responses
-            client.DefaultRequestHeaders.Accept.Add(
-                new MediaTypeWithQualityHeaderValue(
-                    "application/json"));
+            client.BaseAddress = apiSettings.BaseAddress;
+            client.Timeout = apiSettings.RequestTimeout;
         });
-        services.AddSingleton<IApiClient>(
+        services.AddSingleton(apiSettings);
+        services.AddScoped<IApiClient>(
             serviceProvider =>
                 serviceProvider.GetRequiredService<ApiClient>());
 
-        // Register our API clients
-        services.AddTransient<AuthClient>();
-        services.AddTransient<BookingClient>();
+        services.AddScoped<AuthClient>();
+        services.AddScoped<BookingClient>();
+        services.AddScoped<TokenManager>();
 
-        _serviceProvider = services.BuildServiceProvider();
+        _serviceProvider = services.BuildServiceProvider(
+            new ServiceProviderOptions
+            {
+                ValidateScopes = true,
+                ValidateOnBuild = true
+            });
     }
 
     public IServiceScope CreateScope()
     {
         return _serviceProvider.CreateScope();
+    }
+
+    public void Dispose()
+    {
+        _serviceProvider.Dispose();
     }
 }
