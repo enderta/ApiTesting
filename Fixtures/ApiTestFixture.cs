@@ -39,6 +39,7 @@ public sealed class ApiTestFixture : IDisposable
 
         services.AddScoped<AuthClient>();
         services.AddScoped<BookingClient>();
+        services.AddScoped<ProductsClient>();
         services.AddScoped<UsersClient>();
         services.AddScoped<TokenManager>();
 
