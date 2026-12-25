@@ -55,9 +55,7 @@ public class ApiClient : IApiClient
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(token);
 
-        _httpClient.DefaultRequestHeaders.Remove("Cookie");
-        _httpClient.DefaultRequestHeaders.Add(
-            "Cookie",
-            $"token={token}");
+        _httpClient.DefaultRequestHeaders.Authorization =
+            new AuthenticationHeaderValue("Bearer", token);
     }
 }

@@ -5,6 +5,10 @@ public class BookingResponse
 {
     public int BookingId { get; set; }
 }
+public class BookingResponseAllId
+{
+    public int BookingId { get; set; }
+}
 
 public class BookingDetails
 {

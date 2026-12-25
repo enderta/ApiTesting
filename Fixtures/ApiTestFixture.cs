@@ -26,7 +26,10 @@ public sealed class ApiTestFixture : IDisposable
 
         services.AddHttpClient<ApiClient>(client =>
         {
-            client.BaseAddress = apiSettings.BaseAddress;
+            // The trailing slash keeps path segments such as /v1 when
+            // relative endpoints are resolved.
+            client.BaseAddress = new Uri(
+                apiSettings.BaseAddress.AbsoluteUri.TrimEnd('/') + "/");
             client.Timeout = apiSettings.RequestTimeout;
         });
         services.AddSingleton(apiSettings);
@@ -36,6 +39,7 @@ public sealed class ApiTestFixture : IDisposable
 
         services.AddScoped<AuthClient>();
         services.AddScoped<BookingClient>();
+        services.AddScoped<UsersClient>();
         services.AddScoped<TokenManager>();
 
         _serviceProvider = services.BuildServiceProvider(

@@ -1,6 +1,7 @@
 
 using System.Net;
 using System.Net.Http.Json;
+using System.Text.Json;
 using ApiTesting.Clients;
 using ApiTesting.Fixtures;
 using ApiTesting.Helpers;
@@ -134,4 +135,22 @@ public class BookingTests : IClassFixture<ApiTestFixture>, IDisposable
             }
         }
     }
+    [Fact]
+    public async Task BookingCrud()
+    {
+        var token = await _tokenManager.GetTokenAsync();
+       // _helper.WriteLine(token); 
+
+        using var allBookings = await _bookingClient.GetBookingAllIdsAsync();
+
+        allBookings.StatusCode.Should().Be(HttpStatusCode.OK);
+
+        var allBookingRes = await allBookings.Content
+            .ReadFromJsonAsync<List<BookingResponse>>();
+
+       _helper.WriteLine($"First booking ID: {allBookingRes[0]}");
+
+
+    }
+
 }

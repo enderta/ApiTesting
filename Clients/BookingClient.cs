@@ -28,6 +28,13 @@ public sealed class BookingClient : BaseApiClient
             $"/booking/{bookingId}",
             cancellationToken);
     }
+    public async Task<HttpResponseMessage> GetBookingAllIdsAsync(
+        CancellationToken cancellationToken = default)
+    {
+        return await GetAsync(
+            $"/booking",
+            cancellationToken);
+    }
 
     public async Task<HttpResponseMessage> UpdateBookingAsync(
         int bookingId,

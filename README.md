@@ -31,7 +31,7 @@ through environment variables or the CI secret store.
 
 ## Test design
 
-- Each test scope gets its own API client and authentication cookie.
+- Each test scope gets its own API client and JWT bearer token.
 - `TokenManager` obtains and caches a token for the lifetime of that scope.
 - API requests support cancellation tokens and use the configured timeout.
 - Response bodies are disposed by the test/client that consumes them.

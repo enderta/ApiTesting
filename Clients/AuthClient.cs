@@ -20,12 +20,12 @@ public sealed class AuthClient : BaseApiClient
     {
         var loginRequest = new LoginRequest
         {
-            Username = _settings.Username,
+            Email = _settings.Username,
             Password = _settings.Password
         };
 
         using var response = await PostAsync(
-            "/auth",
+            "auth/login",
             loginRequest,
             cancellationToken);
 
@@ -38,12 +38,14 @@ public sealed class AuthClient : BaseApiClient
                 ?? throw new InvalidOperationException(
                     "The authentication endpoint returned an empty response.");
 
-        if (string.IsNullOrWhiteSpace(loginResponse.Token))
+        var accessToken = loginResponse.Data?.AccessToken;
+
+        if (string.IsNullOrWhiteSpace(accessToken))
         {
             throw new InvalidOperationException(
-                "The authentication endpoint returned an empty token.");
+                "The authentication endpoint did not return a JWT access token.");
         }
 
-        return loginResponse.Token;
+        return accessToken;
     }
 }
